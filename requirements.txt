@@ -3,6 +3,6 @@
 
 numpy>=2.1
 pillow>=11.0
-streamlit>=1.40,<2
+streamlit>=1.50,<2
 torch==2.9.1+cpu
 torchvision==0.24.1+cpu

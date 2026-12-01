@@ -160,7 +160,7 @@ thermocol = {
 
 if file_up is not None:
     image = Image.open(file_up)
-    st.image(image, caption='Uploaded Image.', use_container_width=True)
+    st.image(image, caption='Uploaded Image.', width='stretch')
     st.write("")
     # st.write("Just a second...")
     labels = predict2(get_model(), file_up)

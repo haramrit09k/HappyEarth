@@ -27,13 +27,14 @@ def load_model(path='model_final.pt'):
     return model
 
 
-def predict2(model, image_path):
-    img = Image.open(image_path).convert('RGB')
-    batch_t = torch.unsqueeze(test_transforms(img), 0)
+def predict(model, image, k=3):
+    """Return the top-k (class, confidence %) guesses for a PIL image or file-like object."""
+    img = image if isinstance(image, Image.Image) else Image.open(image)
+    batch_t = torch.unsqueeze(test_transforms(img.convert('RGB')), 0)
 
     with torch.no_grad():
         out = model(batch_t)
 
     prob = torch.nn.functional.softmax(out, dim=1)[0] * 100
-    _, indices = torch.sort(out, descending=True)
-    return [(classes[idx], prob[idx].item()) for idx in indices[0][:1]]
+    top = torch.topk(prob, k)
+    return [(classes[i], p.item()) for p, i in zip(top.values, top.indices)]

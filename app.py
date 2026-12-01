@@ -1,11 +1,15 @@
 import streamlit as st
 from PIL import Image
-from clf import predict2
+from clf import predict2, load_model
 import time
 
 classes=['beer-bottle','book', 'can', 'cardboard', 'egg', 'flower', 'food-peels', 'fruit', 'jute', 'leaf', 'meat', 'newspaper', 'paper-plate', 'pizza-box', 'plant', 'plastic-bag', 'plastic-bottle', 'spoilt-food', 'steel-container', 'thermocol']
 
-st.set_option('deprecation.showfileUploaderEncoding', False)
+
+@st.cache_resource
+def get_model():
+    return load_model()
+
 
 st.title("Dont Trash Me")
 st.markdown("## Upload an image and I will tell you how you can reuse/recycle it (i.e. if it is recyclable :stuck_out_tongue:)\n<br>", unsafe_allow_html=True)
@@ -118,6 +122,13 @@ meat = {
     "cfoot":"33 grams CO2 (for one average plastic grocery bag)"
 }
 
+paper_plate = {
+    "name": "Paper Plate",
+    "reusable":False,
+    "use":"",
+    "cfoot":"Unknown"
+}
+
 newspaper = {
     "name": "Newspaper",
     "reusable":True,
@@ -149,10 +160,10 @@ thermocol = {
 
 if file_up is not None:
     image = Image.open(file_up)
-    st.image(image, caption='Uploaded Image.', use_column_width=True)
+    st.image(image, caption='Uploaded Image.', use_container_width=True)
     st.write("")
     # st.write("Just a second...")
-    labels = predict2(file_up)
+    labels = predict2(get_model(), file_up)
 
     st.write(labels[0][1])
     with st.spinner('Processing...'):
@@ -163,43 +174,14 @@ if file_up is not None:
         st.markdown("<div style='color: red; font-size: 20px;'> I am not smart enough... *cries in corner* </div>", unsafe_allow_html=True)
         st.image('media/crying.gif')
     else:
-        res = {}
-        if labels[0][0] == 'can':
-            res = can
-        elif labels[0][0] == 'plastic-bottle':
-            res = plastic_bottles
-        elif labels[0][0] == 'plastic-bag':
-            res = plastic_bags
-        elif labels[0][0] == 'beer-bottle':
-            res = beer_bottle
-        elif labels[0][0] == 'cardboard':
-            res = cardboard
-        elif labels[0][0] == 'book':
-            res = book
-        elif labels[0][0] == 'egg':
-            res = egg
-        elif labels[0][0] == 'flower':
-            res = flower
-        elif labels[0][0] == 'food-peels':
-            res = food_peels
-        elif labels[0][0] == 'fruit':
-            res = fruit
-        elif labels[0][0] == 'jute':
-            res = jute
-        elif labels[0][0] == 'leaf':
-            res = meat
-        elif labels[0][0] == 'newspaper':
-            res = newspaper
-        elif labels[0][0] == 'pizza-box':
-            res = pizza_box
-        elif labels[0][0] == 'plant':
-            res = plants
-        elif labels[0][0] == 'spoilt-food':
-            res = spoilt_food
-        elif labels[0][0] == 'steel-container':
-            res = steel_container
-        elif labels[0][0] == 'thermocol':
-            res = thermocol
+        res = {
+            'can': can, 'plastic-bottle': plastic_bottles, 'plastic-bag': plastic_bags,
+            'beer-bottle': beer_bottle, 'cardboard': cardboard, 'book': book, 'egg': egg,
+            'flower': flower, 'food-peels': food_peels, 'fruit': fruit, 'jute': jute,
+            'leaf': leaf, 'meat': meat, 'newspaper': newspaper, 'paper-plate': paper_plate,
+            'pizza-box': pizza_box, 'plant': plants, 'spoilt-food': spoilt_food,
+            'steel-container': steel_container, 'thermocol': thermocol,
+        }[labels[0][0]]
         st.write("This looks like...")
         st.markdown("<div style='color: blue; font-size: 40px;'>"+res.get('name')+"</div>", unsafe_allow_html=True)
         st.markdown("<div style='color: green; font-size: 20px;'> Reusable? : "+str(res.get('reusable'))+"</div>", unsafe_allow_html=True)

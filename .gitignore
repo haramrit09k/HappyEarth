@@ -3,3 +3,4 @@ DATASET
 DATASET_test
 DATASET_test.zip
 .DS_Store
+__pycache__/

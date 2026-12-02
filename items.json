@@ -1,0 +1,235 @@
+{
+  "_about": "Disposal guidance follows India's Solid Waste Management Rules 2016 (segregate into wet, dry and domestic hazardous waste) and the 2021 Plastic Waste Management amendment. Carbon figures are production footprints from the linked sources; they vary by study, so treat them as rough guides.",
+  "_sources": {
+    "swm": {"name": "Solid Waste Management Rules, 2016 (UNEP LEAP summary)", "url": "https://leap.unep.org/en/countries/in/national-legislation/solid-waste-management-rules-2016"},
+    "pwm": {"name": "PIB: Plastic Waste Management Amendment Rules, 2021", "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1745433"},
+    "defra": {"name": "UK Government GHG Conversion Factors (material use)", "url": "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting"},
+    "owid": {"name": "Poore & Nemecek (2018), via Our World in Data", "url": "https://ourworldindata.org/grapher/ghg-per-kg-poore"},
+    "eps": {"name": "Climatiq emission factors for expanded polystyrene", "url": "https://www.climatiq.io/data/emission-factor/210a476c-8f8b-4d40-985e-38251772f5b8"},
+    "roses": {"name": "Fairtrade life cycle assessment of cut roses (2023)", "url": "https://files.fairtrade.net/publications/Fairtrade-Life-Cycle-Assessment-Cut-Roses-2023.pdf"}
+  },
+  "items": {
+    "beer-bottle": {
+      "name": "Glass Beer Bottle",
+      "action": "Recycle",
+      "bin": "dry",
+      "steps": [
+        "Rinse it and keep it with dry waste, away from wet waste.",
+        "Sell or give it to a kabadiwala (scrap dealer); glass bottles have resale value and are often refilled.",
+        "If it is broken, wrap the pieces in newspaper and label it 'broken glass' so waste workers don't get cut."
+      ],
+      "reuse": ["Water or oil bottle", "Flower vase", "Bottle lamp or candle holder", "Garden bed edging"],
+      "footprint": {"text": "About 1.4 kg CO2e per kg of new glass, versus about 0.8 kg when made from recycled glass.", "source": "defra"}
+    },
+    "book": {
+      "name": "Book",
+      "action": "Reuse",
+      "bin": "dry",
+      "steps": [
+        "Pass it on: donate to a school, library, NGO or community book shelf, or sell to a second-hand book shop.",
+        "Only if it is too damaged to read, give it to a kabadiwala for paper recycling (remove plastic covers first)."
+      ],
+      "reuse": ["Donate or swap", "Pages for paper crafts or gift wrapping", "Pressing flowers"],
+      "footprint": {"text": "No reliable per-book figure. Books are mostly paper, which is about 1.3 kg CO2e per kg when newly made.", "source": "defra"}
+    },
+    "can": {
+      "name": "Metal Can",
+      "action": "Recycle",
+      "bin": "dry",
+      "steps": [
+        "Rinse it out and squash it to save space.",
+        "Keep it with dry waste or sell it to a kabadiwala. Aluminium and steel can be recycled again and again."
+      ],
+      "reuse": ["Pen and brush holder", "Small planter (punch drainage holes)", "Desk organiser"],
+      "footprint": {"text": "About 3.8 kg CO2e per kg of new metal on average; aluminium is much higher than steel, which is why recycling cans saves so much.", "source": "defra"}
+    },
+    "cardboard": {
+      "name": "Cardboard",
+      "action": "Recycle",
+      "bin": "dry",
+      "steps": [
+        "Keep it dry and clean, remove tape, and flatten boxes.",
+        "Sell or give it to a kabadiwala, or put it with dry waste."
+      ],
+      "reuse": ["Storage or moving boxes", "Drawer dividers", "Mulch or compost layer (plain, unprinted pieces)", "Kids' craft projects"],
+      "footprint": {"text": "About 1.2 kg CO2e per kg of new board.", "source": "defra"}
+    },
+    "egg": {
+      "name": "Egg / Egg Shells",
+      "action": "Compost",
+      "bin": "wet",
+      "steps": [
+        "Put shells in wet waste or your compost; crushing them first helps them break down faster.",
+        "Egg trays (paper pulp) go in dry waste or compost; plastic trays go in dry waste."
+      ],
+      "reuse": ["Crushed shells add calcium to garden soil", "Seed-starting pots"],
+      "footprint": {"text": "About 4.5 kg CO2e per kg of eggs produced.", "source": "owid"}
+    },
+    "flower": {
+      "name": "Flowers",
+      "action": "Compost",
+      "bin": "wet",
+      "steps": [
+        "Put them in wet waste or a compost bin. Remove plastic wrapping, ribbons and wires first; those go in dry waste.",
+        "For temple or puja flowers, look for your city's flower collection drives instead of putting them in rivers or lakes."
+      ],
+      "reuse": ["Dry and press them", "Potpourri", "Natural dyes", "Compost for plants"],
+      "footprint": {"text": "Varies hugely with how they are grown and shipped: about 0.13-0.26 kg CO2e per air-freighted export rose, and much more for heated-greenhouse roses. Locally grown seasonal flowers are far lower.", "source": "roses"}
+    },
+    "food-peels": {
+      "name": "Food Peels",
+      "action": "Compost",
+      "bin": "wet",
+      "steps": [
+        "Put them in wet waste, never mixed with plastic.",
+        "Better still, compost at home (a pot or bin composter works on a balcony) and use the compost for plants."
+      ],
+      "reuse": ["Home compost", "Citrus peels as a natural cleaner (soak in vinegar)", "Vegetable stock from clean peels"],
+      "footprint": {"text": "No production figure applies to peels. In a landfill, rotting food releases methane, so composting is the climate-friendly choice.", "source": null}
+    },
+    "fruit": {
+      "name": "Fruit",
+      "action": "Compost",
+      "bin": "wet",
+      "steps": [
+        "If it is still good, eat it, share it or cook it (jam, smoothies).",
+        "If it has spoiled, put it in wet waste or compost. Remove stickers and plastic nets first."
+      ],
+      "reuse": ["Overripe fruit for baking or smoothies", "Home compost"],
+      "footprint": {"text": "Low compared with most foods: about 0.4 kg CO2e per kg for apples and 0.7 kg for bananas.", "source": "owid"}
+    },
+    "jute": {
+      "name": "Jute",
+      "action": "Reuse",
+      "bin": "dry",
+      "steps": [
+        "Keep using it: jute bags and sacks last for years.",
+        "When worn out, plain jute is a natural fibre that can be cut up and composted. Laminated or plastic-lined jute goes in dry waste."
+      ],
+      "reuse": ["Shopping bag", "Plant pot cover", "Doormat or rug", "Garden mulch (plain jute)"],
+      "footprint": {"text": "No reliable figure found.", "source": null}
+    },
+    "leaf": {
+      "name": "Leaves",
+      "action": "Compost",
+      "bin": "wet",
+      "steps": [
+        "Compost them or put them in wet or garden waste.",
+        "Don't burn them: burning leaves adds to air pollution and is prohibited in many Indian cities."
+      ],
+      "reuse": ["Mulch around plants", "Leaf compost", "Plates and bowls (areca or sal leaf)"],
+      "footprint": {"text": "No production figure applies. Composting keeps the carbon in the soil instead of releasing it as smoke or landfill methane.", "source": null}
+    },
+    "meat": {
+      "name": "Meat",
+      "action": "Wet waste",
+      "bin": "wet",
+      "steps": [
+        "Put scraps and bones in wet waste, wrapped in newspaper to contain smell.",
+        "Avoid simple home compost bins for meat: it attracts pests and smells. Municipal or community composting can handle it."
+      ],
+      "reuse": ["Bones and trimmings for stock", "Plan portions to cut waste"],
+      "footprint": {"text": "Very high for red meat: about 60 kg CO2e per kg of beef from beef herds. Other meats are lower, but still higher than plant foods.", "source": "owid"}
+    },
+    "newspaper": {
+      "name": "Newspaper",
+      "action": "Recycle",
+      "bin": "dry",
+      "steps": [
+        "Keep it dry and stack it.",
+        "Sell it to a kabadiwala: old newspaper is one of the best-paying scrap items."
+      ],
+      "reuse": ["Wrapping glass or gifts", "Lining shelves or bins", "Paper bags", "Cleaning glass and mirrors"],
+      "footprint": {"text": "About 1.3 kg CO2e per kg of new paper and board.", "source": "defra"}
+    },
+    "paper-plate": {
+      "name": "Paper Plate",
+      "action": "Compost",
+      "bin": "wet",
+      "steps": [
+        "Plain paper, bagasse or leaf plates: scrape off food and compost them, or put them in wet waste.",
+        "Shiny or plastic-coated plates can't be composted or easily recycled; put them in dry waste."
+      ],
+      "reuse": ["Switch to steel plates for gatherings", "Plain plates can be shredded into compost"],
+      "footprint": {"text": "About 1.3 kg CO2e per kg of new paper and board.", "source": "defra"}
+    },
+    "pizza-box": {
+      "name": "Pizza Box",
+      "action": "Recycle",
+      "bin": "dry",
+      "steps": [
+        "Tear off the clean parts (usually the lid) and recycle them with dry waste.",
+        "Greasy or cheesy parts contaminate paper recycling; put those in wet waste or compost."
+      ],
+      "reuse": ["Clean lid as a craft board or plant saucer"],
+      "footprint": {"text": "About 1.2 kg CO2e per kg of new board.", "source": "defra"}
+    },
+    "plant": {
+      "name": "Plant",
+      "action": "Reuse",
+      "bin": "wet",
+      "steps": [
+        "If it is alive, repot it, give it away or plant it outdoors.",
+        "If it is dead, compost the plant and soil (wet or garden waste). Plastic pots go in dry waste or back to a nursery."
+      ],
+      "reuse": ["Propagate cuttings", "Reuse the soil and pot", "Compost"],
+      "footprint": {"text": "No production figure applies. Living plants absorb CO2, so keeping them growing is a plus.", "source": null}
+    },
+    "plastic-bag": {
+      "name": "Plastic Bag",
+      "action": "Reuse",
+      "bin": "dry",
+      "steps": [
+        "Reuse it as many times as you can, then put it clean and dry in dry waste. Never put it in wet waste or burn it.",
+        "Carry bags thinner than 120 microns have been banned in India since 31 December 2022, so carry a cloth or jute bag instead."
+      ],
+      "reuse": ["Bin liner", "Packing material", "Storage bag"],
+      "footprint": {"text": "About 3.2 kg CO2e per kg of new plastic on average, versus about 1.6 kg for recycled plastic.", "source": "defra"}
+    },
+    "plastic-bottle": {
+      "name": "Plastic (PET) Bottle",
+      "action": "Recycle",
+      "bin": "dry",
+      "steps": [
+        "Empty it, rinse it, and crush it with the cap on.",
+        "Put it in dry waste or sell it to a kabadiwala. PET bottles are widely recycled in India."
+      ],
+      "reuse": ["Bird feeder", "Vertical garden planter", "Storage container", "Eco-brick (stuffed with clean dry plastic)"],
+      "footprint": {"text": "About 3.9 kg CO2e per kg of new PET, versus about 2.2 kg for recycled PET.", "source": "defra"}
+    },
+    "spoilt-food": {
+      "name": "Spoilt Food",
+      "action": "Compost",
+      "bin": "wet",
+      "steps": [
+        "Remove any packaging, then put the food in wet waste or compost.",
+        "Don't mix it with dry waste: it makes the dry waste unrecyclable."
+      ],
+      "reuse": ["Home compost", "Next time: store and plan meals to waste less"],
+      "footprint": {"text": "All the emissions from growing and transporting it are wasted, and in a landfill it also releases methane.", "source": null}
+    },
+    "steel-container": {
+      "name": "Steel Container",
+      "action": "Reuse",
+      "bin": "dry",
+      "steps": [
+        "Keep using it: steel containers last decades.",
+        "When finished with it, sell it to a kabadiwala or a steel utensil exchange; scrap steel is fully recyclable."
+      ],
+      "reuse": ["Lunch box or tiffin", "Kitchen storage", "Planter"],
+      "footprint": {"text": "About 3.8 kg CO2e per kg of new metal on average. Using it for years spreads that impact out.", "source": "defra"}
+    },
+    "thermocol": {
+      "name": "Thermocol (Expanded Polystyrene)",
+      "action": "Special",
+      "bin": "dry",
+      "steps": [
+        "Keep it clean, dry and unbroken. Most kabadiwalas don't take it, so check for a local EPS recycler or collection drive.",
+        "Otherwise put it in dry waste. Never burn it: the smoke is toxic.",
+        "Thermocol for decoration is among the single-use items banned in India since 1 July 2022."
+      ],
+      "reuse": ["Reuse as packing material", "Seedling trays", "Insulation for a cool box"],
+      "footprint": {"text": "Estimates vary from about 3 to 10 kg CO2e per kg of EPS produced, depending on the study.", "source": "eps"}
+    }
+  }
+}
